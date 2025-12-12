@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Army Player</title>
+</head>
+<body>
+<p>Video URL</p>
+<input type="text" id="videoURL" placeholder="Enter HLS or MP4 URL" style="width:80%">
+<button onclick="playVideo()">Play</button>
+
+<video id="player" controls style="width:100%; height:60vh; margin-top:20px;"></video>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script>
+function playVideo() {
+    const url = document.getElementById('videoURL').value;
+    const video = document.getElementById('player');
+
+    if (Hls.isSupported() && url.endsWith('.m3u8')) {
+        const hls = new Hls();
+        hls.loadSource(url);
+        hls.attachMedia(video);
+        hls.on(Hls.Events.MANIFEST_PARSED, () => video.play());
+    } else {
+        video.src = url;
+        video.play();
+    }
+}
+</script>
+</body>
+</html>
